@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISRC Hub — Empowering Music Identification</title>
+  <meta name="description" content="ISRC Hub — register ISRCs, distribute, and track royalties with partner integrations." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="spinner"></div>
+      <div class="preloader-text">Loading ISRC Hub...</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="left">
+        <div class="logo">ISRC Hub</div>
+      </div>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <nav>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#home" data-id="home" class="nav-link">Home</a></li>
+          <li><a href="#features" data-id="features" class="nav-link">Features</a></li>
+          <li><a href="#pricing" data-id="pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#partners" data-id="partners" class="nav-link">Partners</a></li>
+          <li><a href="#contact" data-id="contact" class="nav-link">Contact</a></li>
+          <li><button class="subscribe-btn">Subscribe</button></li>
+          <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN / SPA SECTIONS -->
+    <main id="main" class="main">
+      <!-- HOME -->
+      <section id="home" class="section home">
+        <div class="container">
+          <h1>Empowering Artists Through Smart ISRC Management</h1>
+          <p>
+            ISRC Hub helps artists, labels and managers register, manage and track International Standard Recording Codes (ISRCs) — the global fingerprint for recordings.
+            We simplify registration, automate metadata sync with major distributors, and surface analytics that help you grow streams and royalties.
+          </p>
+
+          <p>
+            Use cases: indie artists ensuring correct royalties, labels managing catalogs, and managers streamlining release metadata.
+            Our partners help get your music into playlists, ad recommendations, and algorithmic rotations faster.
+          </p>
+
+          <button class="subscribe-btn">Subscribe Now</button>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features" class="section features">
+        <div class="container">
+          <h2>Features & Benefits</h2>
+          <div class="features-grid">
+            <div class="card">
+              <h3>Smart ISRC Assignment</h3>
+              <p class="muted">Automatic generation with validation, duplicates protection and bulk upload for catalogs of any size.</p>
+            </div>
+
+            <div class="card">
+              <h3>Metadata Management</h3>
+              <p class="muted">Centralized metadata (credits, composers, ISWCs, publishers) with version history and platform-ready exports.</p>
+            </div>
+
+            <div class="card">
+              <h3>Distributor Integrations</h3>
+              <p class="muted">Push releases to DistroKid, Ditto, TuneCore, Amuse and more with priority batches for subscribers.</p>
+            </div>
+
+            <div class="card">
+              <h3>Boosted Algorithmic Reach</h3>
+              <p class="muted">Optimized metadata and delivery timing to increase chances of being surfaced in recommendations and ad placements.</p>
+            </div>
+
+            <div class="card">
+              <h3>Royalty Analytics</h3>
+              <p class="muted">Track plays, territories, and estimated revenue with clear breakdowns by source and date.</p>
+            </div>
+
+            <div class="card">
+              <h3>Multi-Artist Dashboard</h3>
+              <p class="muted">Label-friendly tools to manage artists, releases, and ISRC inventories from one account.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" class="section pricing">
+        <div class="container">
+          <h2>Pricing</h2>
+          <div class="price-card">
+            <h3>Annual Subscription</h3>
+            <h1>₦115,000 <span class="muted">/ year</span></h1>
+            <ul>
+              <li>Unlimited ISRC registrations</li>
+              <li>Priority distributor sync</li>
+              <li>Enhanced algorithm & ad recommendation optimization</li>
+              <li>Detailed reports & analytics</li>
+              <li>Priority support</li>
+            </ul>
+            <button class="subscribe-btn">Subscribe Now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNERS -->
+      <section id="partners" class="section partners">
+        <div class="container">
+          <h2>Partners & Integrations</h2>
+          <p class="muted">We work with global distributors and platform tools to ensure your data and ISRCs propagate correctly.</p>
+          <div class="partners-grid">
+            <span>✅ DistroKid</span>
+            <span>✅ Ditto Music</span>
+            <span>✅ TuneCore</span>
+            <span>✅ Spotify for Artists</span>
+            <span>✅ Apple Music for Artists</span>
+            <span>✅ Audiomack</span>
+            <span>✅ Boomplay</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact">
+        <div class="container">
+          <h2>Contact</h2>
+          <p class="muted">Questions or partnerships? Email us at <strong>gregoryjohn2122@gmail.com</strong> or fill the short message form below.</p>
+
+          <form id="contact-form">
+            <input type="text" id="contact-name" placeholder="Your name" required />
+            <input type="email" id="contact-email" placeholder="Your email" required />
+            <textarea id="contact-message" rows="4" placeholder="Message"></textarea>
+            <div class="form-row">
+              <button type="submit" class="btn">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer center muted">
+      © <span id="year"></span> ISRC Hub — All rights reserved.
+    </footer>
+  </div>
+
+  <!-- SUBSCRIBE MODAL -->
+  <div id="subscribe-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="close-modal" class="close" aria-label="Close">✕</button>
+      <h3>Subscribe to ISRC Hub</h3>
+      <p class="muted">Annual: <strong>₦115,000</strong> — includes ISRC issuance, priority sync, analytics.</p>
+
+      <form id="subscribe-form" class="modal-form" novalidate>
+        <input id="sub-name" type="text" placeholder="Full name" required />
+        <input id="sub-email" type="email" placeholder="Email" required />
+        <input id="sub-phone" type="tel" placeholder="Phone number" required />
+        <input id="sub-country" type="text" placeholder="Country" required />
+        <input id="sub-artist" type="text" placeholder="Artist / Label name" required />
+        <select id="sub-distributor" required>
+          <option value="">Preferred distributor</option>
+          <option value="DistroKid">DistroKid</option>
+          <option value="Ditto">Ditto Music</option>
+          <option value="TuneCore">TuneCore</option>
+          <option value="Amuse">Amuse</option>
+          <option value="Other">Other</option>
+        </select>
+        <textarea id="sub-notes" placeholder="Additional notes (optional)"></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn">Confirm & Subscribe</button>
+          <button type="button" id="cancel-sub" class="btn ghost">Cancel</button>
+        </div>
+
+        <div id="status-area" class="status hidden" aria-live="polite">
+          <div id="status-text">Processing transaction... (demo will finish in 5 minutes)</div>
+          <div id="status-loader" class="loader-small" aria-hidden="true"></div>
+          <div style="margin-left:auto"><button id="cancel-processing" class="btn ghost">Cancel Subscription</button></div>
+        </div>
+
+        <div id="success-area" class="hidden center" style="margin-top:12px">
+          <div class="success">✅ Subscription successful! Thank you.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

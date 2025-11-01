@@ -1,0 +1,140 @@
+/* ====== ISRC Hub — style.css ====== */
+
+/* Variables */
+:root{
+  --bg: #071428;
+  --card: #0b1220;
+  --panel: #0f1724;
+  --accent: #0f62fe;
+  --muted: #9aa4b2;
+  --text: #e6eef8;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 12px;
+  --maxw: 1100px;
+  --shadow: 0 10px 30px rgba(2,6,23,0.6);
+  --transition: 200ms ease;
+}
+
+/* Light mode overrides when body DOES NOT have .dark-mode */
+body:not(.dark-mode){
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --panel: #ffffff;
+  --accent: #0566f2;
+  --muted: #475569;
+  --text: #071428;
+  --glass: rgba(2,6,23,0.03);
+  --shadow: 0 8px 20px rgba(9,30,66,0.06);
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* App container */
+.app { max-width: var(--maxw); margin: 0 auto; padding: 18px; }
+
+/* Preloader */
+.preloader {
+  position: fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:9999;
+  background: var(--panel);
+  color: var(--muted);
+}
+.preloader-inner { text-align:center; }
+.spinner {
+  width:56px; height:56px; border-radius:50%; border:6px solid rgba(255,255,255,0.12); border-top-color:var(--accent);
+  animation: spin 1s linear infinite; margin:0 auto 10px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* NAVBAR */
+.navbar {
+  position: sticky; top: 10px; z-index:1200;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 18px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border-radius:12px; box-shadow: var(--shadow);
+}
+.left .logo { font-weight:800; font-size:18px; color:var(--accent); }
+
+/* Menu toggle (mobile) */
+.menu-toggle { display:none; background:transparent; border:none; font-size:20px; cursor:pointer; color:var(--text); }
+
+/* Nav list */
+.nav-links { display:flex; gap:10px; align-items:center; list-style:none; margin:0; padding:0; }
+.nav-link, .nav-links button, .subscribe-btn, .theme-toggle {
+  padding:8px 12px; border-radius:8px; border:2px solid transparent; cursor:pointer; font-weight:600;
+  background: transparent; color: var(--text); transition: all var(--transition);
+}
+.nav-link { text-decoration:none; display:inline-block; border:2px solid rgba(255,255,255,0.02); color:var(--muted); }
+.nav-link:hover { background: var(--glass); color: var(--text); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.subscribe-btn { background: var(--accent); color:#fff; border-color:var(--accent); box-shadow: 0 6px 18px rgba(15,98,254,0.12); }
+.subscribe-btn:hover { transform: translateY(-2px); background: transparent; color: var(--accent); border-color:var(--accent); }
+
+/* Main & sections */
+.main { padding: 12px 0 40px; }
+.section { padding: 36px 12px; }
+.section > .container { max-width:980px; margin: 0 auto; }
+.home h1 { font-size:28px; margin-bottom:12px; }
+.muted { color: var(--muted); }
+
+/* Features grid */
+.features-grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); margin-top:16px; }
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:14px; border-radius:12px; box-shadow: var(--shadow); border:1px solid rgba(255,255,255,0.02); }
+
+/* Pricing */
+.price-card { padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); box-shadow: var(--shadow); margin-top:12px; }
+.price-card h1 { color: var(--accent); font-size:28px; margin:8px 0; }
+
+/* Partners */
+.partners-grid { display:grid; gap:10px; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); margin-top:12px; }
+.partners-grid span { display:inline-flex; align-items:center; justify-content:center; padding:10px; border-radius:8px; background:var(--glass); font-weight:700; color:var(--text); }
+
+/* Contact form */
+.contact form { display:flex; flex-direction:column; gap:8px; margin-top:12px; max-width:640px; margin-inline:auto; }
+.contact input, .contact textarea { padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--text); }
+.btn { padding:10px 14px; border-radius:8px; background:var(--accent); color:#fff; border:none; cursor:pointer; font-weight:700; }
+
+/* Footer */
+.footer { text-align:center; color:var(--muted); padding:18px 0; }
+
+/* Modal */
+.modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(2,6,23,0.6); z-index:1400; padding:20px; }
+.modal.show { display:flex; }
+.modal-content { width:100%; max-width:640px; background:var(--card); padding:18px; border-radius:12px; box-shadow:var(--shadow); position:relative; color:var(--text); }
+.close { position:absolute; right:14px; top:10px; border:none; background:transparent; font-size:18px; color:var(--muted); cursor:pointer; }
+.modal-form { display:grid; gap:8px; margin-top:8px; }
+.modal input, .modal textarea, .modal select { width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--text); }
+
+/* status and loader */
+.status { display:flex; gap:12px; align-items:center; margin-top:10px; color:var(--muted); }
+.loader-small { width:24px; height:24px; border-radius:50%; border:3px solid rgba(255,255,255,0.08); border-top-color:var(--accent); animation: spin 1s linear infinite; }
+
+/* Utility */
+.hidden { display:none !important; }
+.center { text-align:center; }
+.form-row { display:flex; justify-content:center; gap:10px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .menu-toggle { display:inline-block; }
+  .nav-links { display:none; position: absolute; right: 18px; top: 64px; background:var(--panel); padding:12px; border-radius:10px; box-shadow:var(--shadow); flex-direction:column; gap:8px; }
+  .nav-links.mobile-open { display:flex; }
+  .section { padding: 22px 12px; }
+  .home h1 { font-size:22px; }
+  .modal-content { padding:14px; width:94%; }
+}
+
+/* small screens */
+@media (max-width:420px){
+  .app { padding:10px; }
+}
+
+/* Animations */
+@keyframes spin { to { transform: rotate(360deg); } }
